@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Gate Status - Hall Entry Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body class="bg-slate-100 text-slate-800">
+    <div class="min-h-screen flex">
+
+        <!-- Sidebar -->
+        <aside
+            id="sidebar"
+            class="sidebar fixed inset-y-0 left-0 z-20 w-64 bg-slate-900 text-slate-100 transform md:translate-x-0 -translate-x-full transition-transform duration-200 ease-in-out"
+        >
+            <div class="h-16 flex items-center px-4 border-b border-slate-800">
+                <span class="text-lg font-semibold">Hall Entry System</span>
+            </div>
+            <nav class="mt-4 px-2 overflow-y-auto h-[calc(100vh-4rem)]">
+                <p class="px-2 text-xs font-semibold text-slate-400 uppercase mb-2">Admin Menu</p>
+
+                <a href="admin-dashboard.html" class="flex items-center px-3 py-2 rounded-lg text-sm hover:bg-slate-800">
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="admin-students.html" class="flex items-center px-3 py-2 rounded-lg text-sm hover:bg-slate-800 mt-1">
+                    <span>Students</span>
+                </a>
+                <a href="admin-staff.html" class="flex items-center px-3 py-2 rounded-lg text-sm hover:bg-slate-800 mt-1">
+                    <span>Staff</span>
+                </a>
+                <a href="admin-provosts.html" class="flex items-center px-3 py-2 rounded-lg text-sm hover:bg-slate-800 mt-1">
+                    <span>Provosts</span>
+                </a>
+                <a href="admin-logs.html" class="flex items-center px-3 py-2 rounded-lg text-sm hover:bg-slate-800 mt-1">
+                    <span>Entry Logs</span>
+                </a>
+                <a href="admin-reports.html" class="flex items-center px-3 py-2 rounded-lg text-sm hover:bg-slate-800 mt-1">
+                    <span>Reports</span>
+                </a>
+
+                <!-- Gate Status (active) -->
+                <a href="admin-gate-status.html" class="flex items-center px-3 py-2 rounded-lg bg-slate-800 text-sm font-medium mt-1">
+                    <span>Gate Status</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main area -->
+        <div class="flex-1 flex flex-col min-h-screen md:ml-64">
+
+            <!-- Top Navbar -->
+            <header class="h-16 bg-white flex items-center justify-between px-4 shadow-sm">
+                <div class="flex items-center space-x-2">
+                    <!-- Mobile sidebar toggle -->
+                    <button
+                        id="sidebarToggle"
+                        class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-slate-600 hover:bg-slate-100 focus:outline-none"
+                    >
+                        <span class="sr-only">Open sidebar</span>
+                        <div class="space-y-1">
+                            <span class="block w-5 h-0.5 bg-slate-600"></span>
+                            <span class="block w-5 h-0.5 bg-slate-600"></span>
+                            <span class="block w-5 h-0.5 bg-slate-600"></span>
+                        </div>
+                    </button>
+                    <div>
+                        <div class="text-sm text-slate-400">Admin</div>
+                        <div class="font-semibold text-slate-800 text-sm">
+                            Gate Status & Control
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center gap-2 text-xs text-slate-500">
+                        Last refresh: 10:40:21 AM
+                    </div>
+                    <button class="relative text-slate-500 hover:text-slate-700">
+                        <span class="sr-only">View notifications</span>
+                        <span class="inline-block w-5 h-5 rounded-full bg-slate-200 text-xs flex items-center justify-center">3</span>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 rounded-full bg-slate-300"></div>
+                        <span class="text-sm font-medium">Admin User</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="flex-1 p-4 md:p-6">
+                <!-- Top: Title -->
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+                    <div>
+                        <h1 class="text-xl font-semibold text-slate-800">
+                            Gate Status & Control
+                        </h1>
+                        <p class="text-xs text-slate-500">
+                            Monitor gate state and perform manual unlock / emergency actions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Top: Current Status & Quick Actions -->
+                <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+                    <!-- Current Status Card -->
+                    <div class="bg-white rounded-lg shadow-sm p-4 lg:col-span-2">
+                        <h2 class="text-sm font-semibold text-slate-700 mb-3">
+                            Current Gate Status
+                        </h2>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <span class="inline-flex h-3 w-3 rounded-full bg-green-500"></span>
+                                <div>
+                                    <div class="text-sm font-semibold text-green-600">
+                                        UNLOCKED
+                                    </div>
+                                    <div class="text-xs text-slate-500">
+                                        Main Hall Gate
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-xs text-slate-500">
+                                Last automatic unlock: 10:32:15 AM<br />
+                                Last manual action: Provost (10:20:03 AM)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manual Controls -->
+                    <div class="bg-white rounded-lg shadow-sm p-4">
+                        <h2 class="text-sm font-semibold text-slate-700 mb-3">
+                            Manual Controls
+                        </h2>
+                        <p class="text-[11px] text-slate-500 mb-2">
+                            Only Provost / Admin can perform manual actions. These will be logged.
+                        </p>
+                        <div class="space-y-2">
+                            <button
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold py-2 rounded-lg"
+                            >
+                                Unlock Gate (3 seconds)
+                            </button>
+                            <button
+                                class="w-full bg-red-600 hover:bg-red-700 text-white text-xs font-semibold py-2 rounded-lg"
+                            >
+                                Emergency Lock
+                            </button>
+                            <button
+                                class="w-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold py-2 rounded-lg"
+                            >
+                                Disable Automatic Mode
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Middle: Connection & Device Info -->
+                <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+                    <!-- Controller Info -->
+                    <div class="bg-white rounded-lg shadow-sm p-4">
+                        <h2 class="text-sm font-semibold text-slate-700 mb-3">
+                            Controller Info (ESP32 / Arduino)
+                        </h2>
+                        <dl class="text-xs text-slate-600 space-y-1">
+                            <div class="flex justify-between">
+                                <dt>Device IP:</dt>
+                                <dd class="font-mono">192.168.1.50</dd>
+                            </div>
+                            <div class="flex justify-between">
+                                <dt>Status:</dt>
+                                <dd class="text-emerald-600 font-semibold">Online</dd>
+                            </div>
+                            <div class="flex justify-between">
+                                <dt>Last Ping:</dt>
+                                <dd>10:40:10 AM</dd>
+                            </div>
+                            <div class="flex justify-between">
+                                <dt>Firmware:</dt>
+                                <dd>v1.0.0</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <!-- Lock Hardware Info -->
+                    <div class="bg-white rounded-lg shadow-sm p-4">
+                        <h2 class="text-sm font-semibold text-slate-700 mb-3">
+                            Gate Lock Hardware
+                        </h2>
+                        <dl class="text-xs text-slate-600 space-y-1">
+                            <div class="flex justify-between">
+                                <dt>Type:</dt>
+                                <dd>Magnetic Lock</dd>
+                            </div>
+                            <div class="flex justify-between">
+                                <dt>Relay State:</dt>
+                                <dd class="text-emerald-600 font-semibold">ON</dd>
+                            </div>
+                            <div class="flex justify-between">
+                                <dt>Last Cycle:</dt>
+                                <dd>10:32:18 AM</dd>
+                            </div>
+                            <div class="flex justify-between">
+                                <dt>Power Status:</dt>
+                                <dd>Normal</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <!-- Safety Info -->
+                    <div class="bg-white rounded-lg shadow-sm p-4">
+                        <h2 class="text-sm font-semibold text-slate-700 mb-3">
+                            Safety & Emergency
+                        </h2>
+                        <ul class="text-xs text-slate-600 list-disc list-inside space-y-1">
+                            <li>Emergency unlock available in case of fire/evacuation.</li>
+                            <li>All manual actions are logged with user & time.</li>
+                            <li>Ensure UPS / backup power is operational.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Bottom: Manual Action Log -->
+                <section class="bg-white rounded-lg shadow-sm">
+                    <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                        <div class="text-sm font-semibold text-slate-700">
+                            Manual Gate Control Log
+                        </div>
+                        <div class="text-xs text-slate-500">
+                            Last 10 manual actions
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase">
+                                <tr>
+                                    <th class="px-3 py-2 text-left">Time</th>
+                                    <th class="px-3 py-2 text-left">User</th>
+                                    <th class="px-3 py-2 text-left">Role</th>
+                                    <th class="px-3 py-2 text-left">Action</th>
+                                    <th class="px-3 py-2 text-left">Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="px-3 py-2">
+                                        2025-02-10 10:20:03
+                                    </td>
+                                    <td class="px-3 py-2">
+                                        Prof. ABC
+                                    </td>
+                                    <td class="px-3 py-2">
+                                        Provost
+                                    </td>
+                                    <td class="px-3 py-2 text-emerald-600 font-medium">
+                                        Manual Unlock (3s)
+                                    </td>
+                                    <td class="px-3 py-2">
+                                        Verified maintenance entry
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="px-3 py-2">
+                                        2025-02-10 09:10:19
+                                    </td>
+                                    <td class="px-3 py-2">
+                                        Admin User
+                                    </td>
+                                    <td class="px-3 py-2">
+                                        Admin
+                                    </td>
+                                    <td class="px-3 py-2 text-red-600 font-medium">
+                                        Emergency Lock
+                                    </td>
+                                    <td class="px-3 py-2">
+                                        Test alarm drill
+                                    </td>
+                                </tr>
+                                <!-- Add more sample rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Footer -->
+            <footer class="h-12 flex items-center justify-center text-xs text-slate-400">
+                © 2025 Your University / Hall Name
+            </footer>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

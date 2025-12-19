@@ -1,0 +1,119 @@
+@model HallEntryManagement.Models.Student
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Add Student" : "Edit Student";
+}
+
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+    <div>
+        <h1 class="text-xl font-semibold text-slate-800">
+            @(Model.Id == 0 ? "Add Student" : "Edit Student")
+        </h1>
+        <p class="text-xs text-slate-500">
+            @(Model.Id == 0
+                        ? "Register a new student with hall and contact information."
+                        : "Update student information.")
+        </p>
+    </div>
+    <div class="flex items-center gap-2">
+        <a asp-controller="Admin" asp-action="Students"
+            class="inline-flex items-center px-3 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm hover:bg-slate-50">
+            ← Back to List
+        </a>
+    </div>
+</div>
+
+<form asp-action="StudentForm" method="post" enctype="multipart/form-data"
+    class="bg-white rounded-lg shadow-sm p-4 space-y-4">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+            <label asp-for="StudentId" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <input asp-for="StudentId"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+            <span asp-validation-for="StudentId" class="text-xs text-red-600"></span>
+        </div>
+
+        <div>
+            <label asp-for="Name" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <input asp-for="Name"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+            <span asp-validation-for="Name" class="text-xs text-red-600"></span>
+        </div>
+
+        <div>
+            <label asp-for="Dept" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <input asp-for="Dept"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+        </div>
+
+        <div>
+            <label asp-for="Session" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <input asp-for="Session"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+        </div>
+
+        <div>
+            <label asp-for="HallName" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <input asp-for="HallName"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+        </div>
+
+        <div>
+            <label asp-for="RoomNo" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <input asp-for="RoomNo"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+        </div>
+
+        <div>
+            <label asp-for="Mobile" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <input asp-for="Mobile"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+        </div>
+    </div>
+    <!-- Photo Upload -->
+    <div class="border-t border-slate-100 pt-4">
+        <label class="block text-xs font-medium text-slate-600 mb-1">
+            Photo
+        </label>
+        <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-full bg-slate-200 overflow-hidden flex items-center justify-center">
+                @if (!string.IsNullOrEmpty(Model.PhotoPath))
+                {
+                    <img src="@Model.PhotoPath" alt="Student photo" class="w-full h-full object-cover" />
+                }
+                else
+                {
+                    <span class="text-[10px] text-slate-400 text-center px-1">
+                        No photo
+                    </span>
+                }
+            </div>
+            <div class="flex-1">
+                <input type="file" name="photoFile" accept="image/*" class="block w-full text-xs text-slate-500
+                       file:mr-3 file:py-1.5 file:px-3
+                       file:rounded-full file:border-0
+                       file:text-xs file:font-semibold
+                       file:bg-blue-50 file:text-blue-700
+                       hover:file:bg-blue-100" />
+                <p class="mt-1 text-[11px] text-slate-400">
+                    Max size ~1–2MB. Formats: JPG, PNG.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <a asp-controller="Admin" asp-action="Students"
+            class="px-3 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm hover:bg-slate-50">
+            Cancel
+        </a>
+        <button type="submit"
+            class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+            @(Model.Id == 0 ? "Save Student" : "Update Student")
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

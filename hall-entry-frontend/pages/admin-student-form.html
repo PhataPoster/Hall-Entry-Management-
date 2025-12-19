@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Student Form - Hall Entry Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body class="bg-slate-100 text-slate-800">
+    <div class="min-h-screen flex">
+
+        <!-- Sidebar -->
+        <aside
+            id="sidebar"
+            class="sidebar fixed inset-y-0 left-0 z-20 w-64 bg-slate-900 text-slate-100 transform md:translate-x-0 -translate-x-full transition-transform duration-200 ease-in-out"
+        >
+            <div class="h-16 flex items-center px-4 border-b border-slate-800">
+                <span class="text-lg font-semibold">Hall Entry System</span>
+            </div>
+            <nav class="mt-4 px-2 overflow-y-auto h-[calc(100vh-4rem)]">
+                <p class="px-2 text-xs font-semibold text-slate-400 uppercase mb-2">Admin Menu</p>
+
+                <a href="admin-dashboard.html" class="flex items-center px-3 py-2 rounded-lg text-sm hover:bg-slate-800">
+                    <span>Dashboard</span>
+                </a>
+
+                <!-- Students (active) -->
+                <a href="admin-students.html" class="flex items-center px-3 py-2 rounded-lg bg-slate-800 text-sm font-medium mt-1">
+                    <span>Students</span>
+                </a>
+
+                <a href="admin-staff.html" class="flex items-center px-3 py-2 rounded-lg text-sm hover:bg-slate-800 mt-1">
+                    <span>Staff</span>
+                </a>
+                <a href="admin-provosts.html" class="flex items-center px-3 py-2 rounded-lg text-sm hover:bg-slate-800 mt-1">
+                    <span>Provosts</span>
+                </a>
+                <a href="admin-logs.html" class="flex items-center px-3 py-2 rounded-lg text-sm hover:bg-slate-800 mt-1">
+                    <span>Entry Logs</span>
+                </a>
+                <a href="admin-reports.html" class="flex items-center px-3 py-2 rounded-lg text-sm hover:bg-slate-800 mt-1">
+                    <span>Reports</span>
+                </a>
+                <a href="admin-gate-status.html" class="flex items-center px-3 py-2 rounded-lg text-sm hover:bg-slate-800 mt-1">
+                    <span>Gate Status</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main area -->
+        <div class="flex-1 flex flex-col min-h-screen md:ml-64">
+
+            <!-- Top Navbar -->
+            <header class="h-16 bg-white flex items-center justify-between px-4 shadow-sm">
+                <div class="flex items-center space-x-2">
+                    <!-- Mobile sidebar toggle -->
+                    <button
+                        id="sidebarToggle"
+                        class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-slate-600 hover:bg-slate-100 focus:outline-none"
+                    >
+                        <span class="sr-only">Open sidebar</span>
+                        <div class="space-y-1">
+                            <span class="block w-5 h-0.5 bg-slate-600"></span>
+                            <span class="block w-5 h-0.5 bg-slate-600"></span>
+                            <span class="block w-5 h-0.5 bg-slate-600"></span>
+                        </div>
+                    </button>
+                    <div>
+                        <div class="text-sm text-slate-400">Admin</div>
+                        <div class="font-semibold text-slate-800 text-sm">
+                            Add Student
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button class="relative text-slate-500 hover:text-slate-700">
+                        <span class="sr-only">View notifications</span>
+                        <span class="inline-block w-5 h-5 rounded-full bg-slate-200 text-xs flex items-center justify-center">3</span>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 rounded-full bg-slate-300"></div>
+                        <span class="text-sm font-medium">Admin User</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="flex-1 p-4 md:p-6">
+                <!-- Page Title + Actions -->
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+                    <div>
+                        <h1 class="text-xl font-semibold text-slate-800">
+                            Add Student
+                        </h1>
+                        <p class="text-xs text-slate-500">
+                            Register a new student with hall and biometric information.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button
+                            type="button"
+                            class="inline-flex items-center px-3 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm hover:bg-slate-50"
+                            onclick="window.location.href='admin-students.html';"
+                        >
+                            ← Back to List
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Student Form -->
+                <form class="bg-white rounded-lg shadow-sm p-4 space-y-4">
+                    <!-- Basic Info -->
+                    <section>
+                        <h2 class="text-sm font-semibold text-slate-700 mb-3">
+                            Basic Information
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">
+                                    Student ID
+                                </label>
+                                <input
+                                    type="text"
+                                    placeholder="e.g., S-2021001"
+                                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                />
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">
+                                    Full Name
+                                </label>
+                                <input
+                                    type="text"
+                                    placeholder="Student full name"
+                                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                />
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">
+                                    Department
+                                </label>
+                                <select
+                                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                >
+                                    <option value="">Select department</option>
+                                    <option>CSE</option>
+                                    <option>EEE</option>
+                                    <option>ME</option>
+                                    <!-- add your departments -->
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">
+                                    Session
+                                </label>
+                                <input
+                                    type="text"
+                                    placeholder="e.g., 2020-21"
+                                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                />
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Hall & Contact -->
+                    <section>
+                        <h2 class="text-sm font-semibold text-slate-700 mb-3">
+                            Hall & Contact Details
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">
+                                    Hall Name
+                                </label>
+                                <select
+                                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                >
+                                    <option value="">Select hall</option>
+                                    <option>Hall A</option>
+                                    <option>Hall B</option>
+                                    <!-- add halls -->
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">
+                                    Room Number
+                                </label>
+                                <input
+                                    type="text"
+                                    placeholder="e.g., 204"
+                                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                />
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">
+                                    Mobile Number
+                                </label>
+                                <input
+                                    type="text"
+                                    placeholder="e.g., 017xxxxxxxx"
+                                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                />
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Photo & Fingerprint -->
+                    <section>
+                        <h2 class="text-sm font-semibold text-slate-700 mb-3">
+                            Photo & Fingerprint
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Photo -->
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">
+                                    Photo
+                                </label>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-20 h-20 rounded-full bg-slate-200 overflow-hidden flex items-center justify-center">
+                                        <span class="text-xs text-slate-400 text-center px-1">
+                                            Photo preview
+                                        </span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <input
+                                            type="file"
+                                            accept="image/*"
+                                            class="block w-full text-xs text-slate-500
+                                                   file:mr-3 file:py-1.5 file:px-3
+                                                   file:rounded-full file:border-0
+                                                   file:text-xs file:font-semibold
+                                                   file:bg-blue-50 file:text-blue-700
+                                                   hover:file:bg-blue-100"
+                                        />
+                                        <p class="mt-1 text-[11px] text-slate-400">
+                                            Max size 1MB. Formats: JPG, PNG.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Fingerprint -->
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">
+                                    Fingerprint Enrollment
+                                </label>
+                                <div class="border border-dashed border-slate-300 rounded-lg p-4 flex flex-col gap-3">
+                                    <p class="text-xs text-slate-500">
+                                        Connect fingerprint scanner and click the button below to enroll this student's fingerprint.
+                                    </p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button
+                                            type="button"
+                                            class="inline-flex items-center px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
+                                        >
+                                            Enroll Fingerprint
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="inline-flex items-center px-3 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs hover:bg-slate-50"
+                                        >
+                                            Verify Fingerprint
+                                        </button>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400">
+                                        Status: <span class="text-orange-500">Not enrolled</span>
+                                        <!-- Later, backend can change to "Enrolled" -->
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Form Actions -->
+                    <section class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                        <button
+                            type="button"
+                            class="px-3 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm hover:bg-slate-50"
+                            onclick="window.location.href='admin-students.html';"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold"
+                        >
+                            Save Student
+                        </button>
+                    </section>
+                </form>
+            </main>
+
+            <!-- Footer -->
+            <footer class="h-12 flex items-center justify-center text-xs text-slate-400">
+                © 2025 Your University / Hall Name
+            </footer>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
